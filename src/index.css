@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", serif;
+  
+  --color-primary-100: #2C3E50;
+  --color-primary-200: #1A252F;
+  --color-primary-300: #141B24;
+  --color-accent-100: #B89355;
+  --color-accent-200: #8E6F3E;
+  --color-text-100: #141B24;
+  --color-text-200: #4A5568;
+  --color-bg-100: #FAF9F6;
+  --color-bg-200: #F2EFE9;
+  --color-bg-300: #E5E1D8;
+
+  /* Map existing variables to new colors for automatic updates */
+  --color-gold: var(--color-accent-100);
+  --color-gold-dark: var(--color-accent-200);
+  --color-paper: var(--color-bg-100);
+  --color-ink: var(--color-primary-300);
+}
+
+@layer base {
+  body {
+    @apply bg-bg-100 text-text-100 selection:bg-accent-100/30;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif tracking-tight text-primary-300;
+  }
+}
+
+.glass {
+  @apply bg-white/10 backdrop-blur-md border border-white/20;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.parallax-container {
+  overflow: hidden;
+}
+
+.parallax-image {
+  transform: scale(1.1);
+  transition: transform 0.5s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.parallax-container:hover .parallax-image {
+  transform: scale(1.05);
+}
